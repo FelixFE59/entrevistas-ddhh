@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Entrevista Específica</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .header {
+            background: #6f42c1;
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container mt-5 mb-5">
+
+        <div class="header text-center mb-4">
+
+            <h2>Entrevista Específica</h2>
+            <p>Persona funcionaria de institución u organización</p>
+
+        </div>
+
+        <% if(error){ %>
+
+            <div class="alert alert-danger text-center">
+                <%= error %>
+            </div>
+
+            <% } %>
+
+                <form action="/entrevista_especifica" method="POST">
+
+                    <div class="card p-4 mb-4">
+
+                        <h5>Datos de la persona entrevistada</h5>
+
+                        <input name="nombre" class="form-control mb-3" placeholder="Nombre" required>
+
+                        <input name="ocupacion" class="form-control mb-3" placeholder="Cargo / ocupación" required>
+
+                        <input name="institucion" class="form-control mb-3"
+                            placeholder="Institución u organización donde trabaja" required>
+
+                        <input name="tiempo" class="form-control" placeholder="Tiempo de laborar en la institución"
+                            required>
+
+                    </div>
+
+
+                    <div class="card p-4 mb-3">
+
+                        <h5>1. ¿Podría contarnos cuál es su cargo y en qué consiste su trabajo dentro de la institución?
+                        </h5>
+
+                        <textarea name="pregunta1" class="form-control mt-3" rows="3" required></textarea>
+
+                    </div>
+
+
+                    <div class="card p-4 mb-3">
+
+                        <h5>2. ¿Qué le motivó a trabajar en temas de derechos humanos?</h5>
+
+                        <textarea name="pregunta2" class="form-control mt-3" rows="3" required></textarea>
+
+                    </div>
+
+
+                    <div class="card p-4 mb-3">
+
+                        <h5>3. Desde su experiencia, ¿cuáles son los principales problemas que enfrentan las personas y
+                            las mujeres?</h5>
+
+                        <textarea name="pregunta3" class="form-control mt-3" rows="3" required></textarea>
+
+                    </div>
+
+
+                    <div class="card p-4 mb-3">
+
+                        <h5>4. ¿Qué acciones realiza su institución para apoyar a las personas que sufren discriminación
+                            o violencia?</h5>
+
+                        <textarea name="pregunta4" class="form-control mt-3" rows="3" required></textarea>
+
+                    </div>
+
+
+                    <div class="card p-4 mb-3">
+
+                        <h5>5. ¿Las políticas y leyes actuales realmente protegen a las personas y mujeres?</h5>
+
+                        <textarea name="pregunta5" class="form-control mt-3" rows="3" required></textarea>
+
+                    </div>
+
+
+                    <div class="card p-4 mb-3">
+
+                        <h5>6. ¿Qué papel cree que tiene la educación en la defensa de los derechos humanos?</h5>
+
+                        <textarea name="pregunta6" class="form-control mt-3" rows="3" required></textarea>
+
+                    </div>
+
+
+                    <div class="card p-4 mb-3">
+
+                        <h5>7. ¿Qué cambios cree que son más urgentes para mejorar la defensa de los derechos humanos?
+                        </h5>
+
+                        <textarea name="pregunta7" class="form-control mt-3" rows="3" required></textarea>
+
+                    </div>
+
+
+                    <div class="card p-4 mb-4">
+
+                        <h5>8. ¿Qué mensaje le daría a las personas jóvenes sobre los derechos humanos?</h5>
+
+                        <textarea name="pregunta8" class="form-control mt-3" rows="3" required></textarea>
+
+                    </div>
+
+
+                    <div class="text-center">
+
+                        <button class="btn btn-primary btn-lg">
+                            Guardar entrevista
+                        </button>
+
+                        <a href="/" class="btn btn-secondary btn-lg ms-3">
+                            Volver
+                        </a>
+
+                    </div>
+
+                </form>
+
+    </div>
+
+</body>
+
+</html>

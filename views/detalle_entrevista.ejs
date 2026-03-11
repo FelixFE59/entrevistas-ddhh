@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle de entrevista</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+        }
+
+        .header {
+            background: #0d6efd;
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .pregunta {
+            background: #f8f9fa;
+            border-left: 5px solid #0d6efd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container mt-5 mb-5">
+
+        <div class="header text-center mb-4">
+            <h2>Detalle de entrevista</h2>
+            <p class="mb-0">Preguntas y respuestas registradas</p>
+        </div>
+
+        <div class="card p-4 mb-4">
+
+            <h3>
+                <% if(entrevista.tipo==="especifica" ){ %>
+                    Entrevista específica de <%= entrevista.nombre %>
+                        <% } else { %>
+                            Entrevista de <%= entrevista.nombre %>
+                                <% } %>
+            </h3>
+
+            <p class="text-muted mb-0">
+                <% if(entrevista.tipo==="especifica" ){ %>
+                    <span class="badge bg-warning text-dark">Específica</span>
+                    <% } else { %>
+                        <span class="badge bg-primary">General</span>
+                        <% } %>
+            </p>
+
+            <hr>
+
+            <p class="text-muted">
+                <% if(entrevista.tipo==="especifica" ){ %>
+                    <strong>Cargo:</strong>
+                    <%= entrevista.ocupacion %> <br>
+                        <strong>Institución:</strong>
+                        <%= entrevista.institucion %> <br>
+                            <strong>Tiempo trabajando:</strong>
+                            <%= entrevista.tiempo %>
+                                <% } else { %>
+                                    <strong>Edad:</strong>
+                                    <%= entrevista.edad %> años <br>
+                                        <strong>Género:</strong>
+                                        <%= entrevista.genero %> <br>
+                                            <strong>Ocupación:</strong>
+                                            <%= entrevista.ocupacion %> <br>
+                                                <strong>Lugar:</strong>
+                                                <%= entrevista.lugar %>
+                                                    <% } %>
+            </p>
+
+        </div>
+
+        <div class="card p-4 mb-3 pregunta">
+            <p><strong>1.
+                    <% if(entrevista.tipo==="especifica" ){ %>
+                        ¿Podría contarnos cuál es su cargo y en qué consiste su trabajo dentro de la institución o la
+                        organización?
+                        <% } else { %>
+                            ¿Sabe qué son los derechos humanos? ¿Podría mencionar algunos?
+                            <% } %>
+                </strong></p>
+            <p>
+                <%= entrevista.pregunta1 %>
+            </p>
+        </div>
+
+        <div class="card p-4 mb-3 pregunta">
+            <p><strong>2.
+                    <% if(entrevista.tipo==="especifica" ){ %>
+                        ¿Qué le motivó a trabajar en temas de derechos humanos?
+                        <% } else { %>
+                            ¿Usted cree que las mujeres también tienen derechos? Solicitar justificación o explicación.
+                            <% } %>
+                </strong></p>
+            <p>
+                <%= entrevista.pregunta2 %>
+            </p>
+        </div>
+
+        <div class="card p-4 mb-3 pregunta">
+            <p><strong>3.
+                    <% if(entrevista.tipo==="especifica" ){ %>
+                        Desde su experiencia, ¿cuáles son los principales problemas que enfrentan las personas y en
+                        especial las mujeres en esta comunidad y en el país?
+                        <% } else { %>
+                            ¿Cree usted que los derechos humanos de las mujeres son producto de algunas luchas
+                            históricas? ¿Podría justificar su respuesta?
+                            <% } %>
+                </strong></p>
+            <p>
+                <%= entrevista.pregunta3 %>
+            </p>
+        </div>
+
+        <div class="card p-4 mb-3 pregunta">
+            <p><strong>4.
+                    <% if(entrevista.tipo==="especifica" ){ %>
+                        ¿Qué acciones realiza su institución/organización para apoyar a las personas (y a las mujeres)
+                        que sufren discriminación o violencia?
+                        <% } else { %>
+                            ¿Cuáles instrumentos nacionales o internacionales conoce usted de protección a los derechos
+                            de las mujeres?
+                            <% } %>
+                </strong></p>
+            <p>
+                <%= entrevista.pregunta4 %>
+            </p>
+        </div>
+
+        <div class="card p-4 mb-3 pregunta">
+            <p><strong>5.
+                    <% if(entrevista.tipo==="especifica" ){ %>
+                        En su opinión, ¿las políticas y leyes actuales realmente protegen a las personas y mujeres?
+                        <% } else { %>
+                            ¿Tiene usted conocimiento de la existencia del Día Internacional de la Mujer y del Día
+                            Internacional para Eliminar la Violencia contra la Mujer?
+                            <% } %>
+                </strong></p>
+            <p>
+                <%= entrevista.pregunta5 %>
+            </p>
+        </div>
+
+        <div class="card p-4 mb-3 pregunta">
+            <p><strong>6.
+                    <% if(entrevista.tipo==="especifica" ){ %>
+                        ¿Qué papel cree que tiene la educación en la defensa y el respeto de los derechos humanos?
+                        <% } else { %>
+                            ¿Podría explicar si usted cree que en Costa Rica hay igualdad tanto para los hombres y las
+                            mujeres? ¿Cree que exista igualdad de género en aspectos como los laborales, de salud,
+                            educación, entre otros?
+                            <% } %>
+                </strong></p>
+            <p>
+                <%= entrevista.pregunta6 %>
+            </p>
+        </div>
+
+        <div class="card p-4 mb-3 pregunta">
+            <p><strong>7.
+                    <% if(entrevista.tipo==="especifica" ){ %>
+                        ¿Qué cambios o acciones cree que serían más urgentes para mejorar la defensa de los derechos
+                        humanos?
+                        <% } else { %>
+                            ¿Conoce algunos grupos de población que no sean solo las mujeres, que sufren discriminación
+                            y que no ven cumplidos sus derechos?
+                            <% } %>
+                </strong></p>
+            <p>
+                <%= entrevista.pregunta7 %>
+            </p>
+        </div>
+
+        <div class="card p-4 mb-4 pregunta">
+            <p><strong>8.
+                    <% if(entrevista.tipo==="especifica" ){ %>
+                        ¿Qué mensaje le gustaría transmitir a las y los jóvenes sobre la importancia de respetar y
+                        defender los derechos humanos y los derechos de las mujeres?
+                        <% } else { %>
+                            ¿Podría mencionar alguna forma en que, en la sociedad, podríamos ayudar a que haya igualdad
+                            de género?
+                            <% } %>
+                </strong></p>
+            <p>
+                <%= entrevista.pregunta8 %>
+            </p>
+        </div>
+
+        <div class="text-center">
+            <a href="/entrevistas" class="btn btn-success">Volver a entrevistas</a>
+            <a href="/entrevista" class="btn btn-primary ms-2">Nueva entrevista general</a>
+            <a href="/entrevista_especifica" class="btn btn-dark ms-2">Nueva entrevista específica</a>
+
+            <form action="/entrevista/<%= entrevista._id %>/eliminar" method="POST" class="d-inline">
+                <button type="submit" class="btn btn-danger ms-2"
+                    onclick="return confirm('¿Seguro que desea eliminar esta entrevista?')">
+                    Eliminar entrevista
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

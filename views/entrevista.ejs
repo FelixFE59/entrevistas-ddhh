@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Encuesta Derechos Humanos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+        }
+
+        .header {
+            background: #0d6efd;
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container mt-5 mb-5">
+
+        <div class="header text-center">
+            <h2>Encuesta General sobre Derechos Humanos</h2>
+            <p>Trabajo académico sobre percepción social de los derechos humanos</p>
+        </div>
+
+        <% if (error) { %>
+            <div class="alert alert-danger text-center">
+                <%= error %>
+            </div>
+            <% } %>
+
+                <form action="/entrevista" method="POST">
+
+                    <div class="card p-4 mb-4">
+                        <h5 class="mb-3">Datos del entrevistado</h5>
+
+                        <input name="nombre" class="form-control mb-3" placeholder="Nombre completo" required>
+                        <input name="edad" type="number" class="form-control mb-3" placeholder="Edad" required>
+                        <input name="genero" class="form-control mb-3" placeholder="Género" required>
+                        <input name="ocupacion" class="form-control mb-3" placeholder="Ocupación" required>
+                        <input name="lugar" class="form-control" placeholder="Lugar de residencia" required>
+                    </div>
+
+                    <div class="card p-4 mb-4">
+                        <h5>1. ¿Sabe qué son los derechos humanos? ¿Podría mencionar algunos?</h5>
+                        <textarea name="pregunta1" class="form-control mt-3" rows="3" required></textarea>
+                    </div>
+
+                    <div class="card p-4 mb-4">
+                        <h5>2. ¿Usted cree que las mujeres también tienen derechos? Solicitar justificación o
+                            explicación.</h5>
+                        <textarea name="pregunta2" class="form-control mt-3" rows="3" required></textarea>
+                    </div>
+
+                    <div class="card p-4 mb-4">
+                        <h5>3. ¿Cree usted que los derechos humanos de las mujeres son producto de algunas luchas
+                            históricas? ¿Podría justificar su respuesta?</h5>
+                        <textarea name="pregunta3" class="form-control mt-3" rows="3" required></textarea>
+                    </div>
+
+                    <div class="card p-4 mb-4">
+                        <h5>4. ¿Cuáles instrumentos nacionales o internacionales conoce usted de protección a los
+                            derechos de las mujeres?</h5>
+                        <textarea name="pregunta4" class="form-control mt-3" rows="3" required></textarea>
+                    </div>
+
+                    <div class="card p-4 mb-4">
+                        <h5>5. ¿Tiene usted conocimiento de la existencia del Día Internacional de la Mujer y del Día
+                            Internacional para Eliminar la Violencia contra la Mujer?</h5>
+                        <textarea name="pregunta5" class="form-control mt-3" rows="3" required></textarea>
+                    </div>
+
+                    <div class="card p-4 mb-4">
+                        <h5>6. ¿Podría explicar si usted cree que en Costa Rica hay igualdad tanto para los hombres y
+                            las mujeres? ¿Cree que exista igualdad de género en aspectos como los laborales, de salud,
+                            educación, entre otros?</h5>
+                        <textarea name="pregunta6" class="form-control mt-3" rows="3" required></textarea>
+                    </div>
+
+                    <div class="card p-4 mb-4">
+                        <h5>7. ¿Conoce algunos grupos de población que no sean solo las mujeres, que sufren
+                            discriminación y que no ven cumplidos sus derechos?</h5>
+                        <textarea name="pregunta7" class="form-control mt-3" rows="3" required></textarea>
+                    </div>
+
+                    <div class="card p-4 mb-4">
+                        <h5>8. ¿Podría mencionar alguna forma en que, en la sociedad, podríamos ayudar a que haya
+                            igualdad de género?</h5>
+                        <textarea name="pregunta8" class="form-control mt-3" rows="3" required></textarea>
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn btn-primary btn-lg">
+                            Enviar encuesta
+                        </button>
+                    </div>
+
+                </form>
+
+    </div>
+
+</body>
+
+</html>
